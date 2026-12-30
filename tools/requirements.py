@@ -1,7 +1,7 @@
 """A report of which requirements are met, from feature files and their test results.
 
 Requirements are scenarios in Gherkin feature files, such as
-transcriber/tests/features/pitch.feature, run as tests by pytest-bdd. pytest-bdd's
+tests/features/pitch.feature, run as tests by pytest-bdd. pytest-bdd's
 --cucumber-json report gives the results. This joins the two, so a requirement with no
 result still shows: one tagged @pending is waiting on something its description names,
 and any other wasn't run.

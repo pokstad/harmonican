@@ -1,6 +1,6 @@
 """Making audio fixtures that follow the repo's file rules (tools/files.py at the repo
 root): mono FLAC, at most MAX_SECONDS long and MAX_BYTES big, each listed in the
-SOURCES.md beside it. `invoke transcriber.fixture` runs make().
+SOURCES.md beside it. `invoke fixture` runs make().
 
 MAX_BYTES and MAX_SECONDS repeat the repo's limits, so the transcriber doesn't depend on
 the repo's tooling; `invoke check-files` enforces the real ones.

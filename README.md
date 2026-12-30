@@ -1,6 +1,6 @@
-# Transcriber
+# Harmonican
 
-A Python command-line tool that turns a harmonica recording into a transcription: its audio, MIDI and harmonica tab in one HTML file. It's for making high quality riff and song pages for the site. The plan and progress are in [issue #2](https://github.com/pokstad/spitfid/issues/2).
+A Python command-line tool, the transcriber, that turns a harmonica recording into a transcription: its audio, MIDI and harmonica tab in one HTML file. It's for making high quality riff and song pages for the [Spit Fid site](https://pokstad.github.io/spitfid/). The plan and progress are in [issue #2](https://github.com/pokstad/spitfid/issues/2) of the site's repo, where the issue numbers below are.
 
 So far it reads a recording, trims it to the clip to analyze (#3), and finds the notes and their holes (#4). It splits a note articulated again with no gap, and keeps a note with vibrato or a slur whole (#5). Bends, noisy and echoing rooms, and writing the transcription come next.
 
@@ -12,13 +12,22 @@ python -m transcriber lick.m4a --harp C --from 12.4 --to 15.8 -o lick.html
 
 ## Setup and tests
 
-Set up from the repo's top folder, as its [README](../README.md) says. Then, from anywhere in the repo:
+Set up once with Python 3.12 or later, in a virtual environment:
 
 ```
-invoke transcriber.test
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt -e '.[test]'
 ```
 
-WAV, FLAC, OGG and MP3 are read without anything else installed. Other formats, such as M4A, need `ffmpeg`; without it, the tests for them are skipped locally. CI installs it, so they always run there.
+Tasks run with [Invoke](https://www.pyinvoke.org), the same way locally and in CI, from anywhere in the repo. `invoke --list` shows every task. The main ones:
+
+- `invoke test`: the transcriber's tests
+- `invoke requirements`: which requirements are met, by issue
+- `invoke check-files`: the file rules
+- `invoke ci`: everything CI runs
+- `invoke fixture`: make an audio fixture
+
+WAV, FLAC, OGG and MP3 are read without anything else installed. Other formats, such as M4A, need `ffmpeg` (`brew install ffmpeg`); without it, the tests for them are skipped locally. The harp layout test needs Node 22, and is skipped without it. CI installs both, so every test runs there, in `.github/workflows/ci.yml`.
 
 ## Layout
 
@@ -26,19 +35,22 @@ WAV, FLAC, OGG and MP3 are read without anything else installed. Other formats, 
   - `cli.py`: the command line
   - `audio.py`: reading recordings and trimming them
   - `pitch.py`: finding the pitch over time, and the notes
-  - `harp.py`: the harp's layout, matching the site's `harp.js`
+  - `harp.py`: the harp's layout, matching the site listener's `harp.js`
   - `fixtures.py`: making audio fixtures
 - `tests/`: the tests, run with pytest
   - `features/`: the requirements, by issue
   - `recordings.py`: the recorded notes, and phrases built from them
+  - `listener/`: a copy of the site listener's harp layout, to check the transcriber's against
 - `tests/fixtures/audio/`: audio fixtures, each listed in its `SOURCES.md`
+- `tools/`: the file rules and the requirements report, with their own tests
+- `tasks.py`: the Invoke tasks
 
 ## Requirements
 
 Each issue's requirements are written as scenarios in a feature file in `tests/features`, such as `pitch.feature` for #4, and run as tests with [pytest-bdd](https://pytest-bdd.readthedocs.io). See which are met with:
 
 ```
-invoke transcriber.requirements
+invoke requirements
 ```
 
 It lists each requirement as met (✓), not met (✗, with why) or pending (…, waiting on what its description says). In CI, the same list is on each run's summary page. A requirement that isn't met yet but is planned is tagged `@pending`. A feature's steps are in the test file of the same name, such as `test_pitch.py`.
@@ -68,9 +80,17 @@ The requirements in `notes.feature` test whole kinds of playing against found an
 Fixtures are short segments of recordings, made with:
 
 ```
-invoke transcriber.fixture recording.m4a c-harp-bends --start 1:02 --end 1:08 \
+invoke fixture recording.m4a c-harp-bends --start 1:02 --end 1:08 \
   --url https://example.org/recording --license CC0 --credit "Who played it" \
   --notes "C harp: -4 -4' -4 -3' -3"
 ```
 
 It writes `tests/fixtures/audio/c-harp-bends.flac`, mono FLAC of at most 10 seconds, and adds its entry to `SOURCES.md`. Accuracy checks need real harmonica recordings; synthesized audio is only for testing file handling.
+
+## File rules
+
+Every file in the repo follows these, checked by `invoke check-files` on every push and pull request:
+
+- no file over 1 MB,
+- all audio mono FLAC, at most 10 seconds long: no WAV or other formats,
+- each audio file listed in a `SOURCES.md` beside it, saying where it came from and its license.

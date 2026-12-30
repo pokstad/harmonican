@@ -1,4 +1,4 @@
-"""Making fixtures (invoke transcriber.fixture)."""
+"""Making fixtures (invoke fixture)."""
 
 import numpy as np
 import pytest

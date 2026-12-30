@@ -1,4 +1,4 @@
-"""The requirements report (invoke transcriber.requirements)."""
+"""The requirements report (invoke requirements)."""
 
 import json
 

@@ -1,6 +1,6 @@
 # Where each clip in this folder came from
 
-Single blow notes on Hohner Special 20 harps in C and F, from VCSL, the Versilian Community Sample Library. Made by `invoke transcriber.vcsl-fixtures`, which keeps the first 1.5 seconds of each.
+Single blow notes on Hohner Special 20 harps in C and F, from VCSL, the Versilian Community Sample Library. Made by `invoke vcsl-fixtures`, which keeps the first 1.5 seconds of each.
 
 Each is named harp, breath, hole, then how it's played: `c-blow-5-vibrato.flac`.
 

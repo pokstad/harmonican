@@ -18,7 +18,7 @@ from transcriber.harp import KEYS, holes_for, midi_for
 from transcriber.pitch import transcribe
 
 FEATURE = Path(__file__).parent / "features" / "pitch.feature"
-LISTENER = Path(__file__).parents[2] / "site/assets/js/listener/harp.js"
+LISTENER = Path(__file__).parent / "listener" / "harp.js"  # copied from the site (listener/SOURCES.md)
 
 scenarios(str(FEATURE))
 

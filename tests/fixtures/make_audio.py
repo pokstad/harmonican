@@ -1,5 +1,5 @@
 """Makes the synthesized audio fixtures in tests/fixtures/audio. Run it again after
-changing it, with `invoke transcriber.synth-fixtures`.
+changing it, with `invoke synth-fixtures`.
 
 The files it writes are kept in the repo, so the tests don't depend on it.
 """

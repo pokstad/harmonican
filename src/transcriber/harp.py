@@ -1,8 +1,9 @@
 """The notes of a 10-hole diatonic harmonica in standard (Richter) tuning, and which hole
 each pitch is shown as.
 
-This is a port of the site's site/assets/js/listener/harp.js, so both write the same tab
-for the same note. tests/test_harp.py runs that file and checks that they agree. Pitches
+This is a port of harp.js from the listener on the spitfid site, so both write the same
+tab for the same note. A copy of it is in tests/listener, and features/pitch.feature runs
+it to check that they agree. Pitches
 are MIDI note numbers: 60 is middle C.
 """
 

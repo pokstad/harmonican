@@ -1,10 +1,7 @@
-public/
-resources/
-.hugo_build.lock
 .DS_Store
 .claude/
 
-# The transcriber's Python environment and build files.
+# The Python environment and build files.
 .venv/
 __pycache__/
 *.egg-info/

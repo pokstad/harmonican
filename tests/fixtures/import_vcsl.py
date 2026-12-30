@@ -1,5 +1,5 @@
 """Makes the fixtures in audio/vcsl from the harmonicas in VCSL, the Versilian Community
-Sample Library (CC0). Run by `invoke transcriber.vcsl-fixtures <folder>`, where the folder
+Sample Library (CC0). Run by `invoke vcsl-fixtures <folder>`, where the folder
 holds the Special 20 "Sustains" WAV files from COMMIT, at any depth.
 
 VCSL names notes an octave below their real pitch: its C3 is middle C. Every sample is a
@@ -22,7 +22,7 @@ STYLES = {"Normal": "normal", "Soft": "soft", "Accented": "accented", "Vib": "vi
 HOLES = {"C": "C3 E3 G3 C4 E4 G4 C5 E5 G5 C6".split(), "F": "F3 A3 C4 F4 A4 C5 F5 A5 C6 F6".split()}
 HEADER = """# Where each clip in this folder came from
 
-Single blow notes on Hohner Special 20 harps in C and F, from VCSL, the Versilian Community Sample Library. Made by `invoke transcriber.vcsl-fixtures`, which keeps the first 1.5 seconds of each.
+Single blow notes on Hohner Special 20 harps in C and F, from VCSL, the Versilian Community Sample Library. Made by `invoke vcsl-fixtures`, which keeps the first 1.5 seconds of each.
 
 Each is named harp, breath, hole, then how it's played: `c-blow-5-vibrato.flac`.
 """

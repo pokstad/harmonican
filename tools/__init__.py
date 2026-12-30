@@ -1,1 +1,1 @@
-"""Repo-wide tooling, used by tasks.py: checks that apply to the site and the transcriber alike."""
+"""The repo's tooling, used by tasks.py: the file rules and the requirements report."""
