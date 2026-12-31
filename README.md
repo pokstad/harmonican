@@ -1,8 +1,8 @@
 # Harmonican
 
-A Python command-line tool, the transcriber, that turns a harmonica recording into a transcription: its audio, MIDI and harmonica tab in one HTML file. It's for making high quality riff and song pages for the [Spit Fid site](https://pokstad.github.io/spitfid/). The plan and progress are in [issue #2](https://github.com/pokstad/spitfid/issues/2) of the site's repo, where the issue numbers below are.
+A Python command-line tool, the transcriber, that turns a harmonica recording into a transcription: its audio, MIDI and harmonica tab in one HTML file. It's for making high quality riff and song pages for the [Spit Fid site](https://pokstad.github.io/spitfid/). The plan and progress are in [issue #1](https://github.com/pokstad/harmonican/issues/1), and each piece of work has its own issue under it.
 
-So far it reads a recording, trims it to the clip to analyze (#3), and finds the notes and their holes (#4). It splits a note articulated again with no gap, and keeps a note with vibrato or a slur whole (#5). Bends, noisy and echoing rooms, and writing the transcription come next.
+So far it reads a recording, trims it to the clip to analyze (#2), and finds the notes and their holes (#3). It splits a note articulated again with no gap, and keeps a note with vibrato or a slur whole (#4). Bends, noisy and echoing rooms, and writing the transcription come next.
 
 ```
 python -m transcriber lick.m4a --harp C --from 12.4 --to 15.8 -o lick.html
@@ -47,7 +47,7 @@ WAV, FLAC, OGG and MP3 are read without anything else installed. Other formats, 
 
 ## Requirements
 
-Each issue's requirements are written as scenarios in a feature file in `tests/features`, such as `pitch.feature` for #4, and run as tests with [pytest-bdd](https://pytest-bdd.readthedocs.io). See which are met with:
+Each issue's requirements are written as scenarios in a feature file in `tests/features`, such as `pitch.feature` for #3, and run as tests with [pytest-bdd](https://pytest-bdd.readthedocs.io). See which are met with:
 
 ```
 invoke requirements

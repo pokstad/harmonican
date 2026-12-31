@@ -77,6 +77,6 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps([n.as_dict() for n in notes], ensure_ascii=False))
     # A note the harp can't play, or any note without --harp, is shown by name.
     print("Notes: " + (" ".join(n.tab or note_name(n.midi) for n in notes) or "none found"), file=sys.stderr)
-    # Better notes (#5 to #8) and writing the transcription to `output` (#9) come next.
+    # Better notes (#4 to #7) and writing the transcription to `output` (#8) come next.
     print(f"Writing the transcription to {output} isn't built yet.", file=sys.stderr)
     return 0

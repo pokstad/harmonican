@@ -1,6 +1,6 @@
-@issue-5
+@issue-4
 Feature: Split recordings into the notes a player would write down
-  Issue #5. Issue #4 finds a note wherever the pitch holds steady. A player writes down
+  Issue #4. Issue #3 finds a note wherever the pitch holds steady. A player writes down
   something different: a hole articulated three times is three notes, a long note with
   vibrato is one, and the pitches a bend slides through on its way aren't notes at all.
 

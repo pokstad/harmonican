@@ -28,7 +28,7 @@ def pytest_bdd_apply_tag(tag, function):
     with the reason its description gives."""
     if tag == "pending":
         return pytest.mark.skip(reason="pending: a requirement not met yet")(function)
-    # @issue-4 names the issue a feature's requirements come from, for the report.
+    # @issue-3 names the issue a feature's requirements come from, for the report.
     if tag.startswith("issue-"):
         return function
     return None
