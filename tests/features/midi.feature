@@ -1,156 +1,243 @@
 @issue-7
-Feature: Write the notes as reliable MIDI
-  Issue #7. The MIDI is a Standard MIDI File that any MIDI program reads, holding the
-  notes exactly as the transcriber found them: each note's pitch, timing to the
-  millisecond with no snapping to a beat, pitch bends and loudness.
+Feature: Write the notes as MIDI that any music program plays as they were found
+  Issue #7. The transcriber writes the notes it found as a MIDI file, which any music
+  program can open, play and show as notes. Each note is held as it was found: its
+  pitch, when it starts and ends to the nearest millisecond, how its pitch bends while
+  it's held, and how loud it is. Nothing is moved to fit a beat.
 
-  Each scenario names what it's tested on. "Notes" means a list of notes written out in
-  the scenario, each with its pitch and its start and length in seconds, so the MIDI is
-  checked on its own, with no harp or recording involved. "VCSL" means phrases built from the
-  VCSL blow notes, so the whole path from sound to MIDI is checked. Each scenario
-  is @pending until the work it describes is done.
+  A few MIDI words are used. A note is a "note on" where it starts and a "note off"
+  where it ends. Its loudness is its "velocity", from 1, the softest, to 127, the
+  loudest. A "bend" slides the pitch of the note playing up or down; with no bend a
+  note plays at its plain pitch. Time in the file is counted in "ticks".
 
-  Rule: The file is standard MIDI that any program reads
+  Each scenario says what it's tested on. "A note list" means notes written out in the
+  scenario, so the MIDI is checked on its own, with no recording. A note's cents are
+  how far its pitch sits from the pitch named, over time, as the transcriber traces
+  it. Its loudness is in dB below the loudest a recording can hold, which is 0 dB.
+  "VCSL" means phrases built from the VCSL notes, so the whole path from sound to MIDI
+  is checked. Every scenario is @pending until it is built.
+
+  Rule: Any music program opens the file and plays it on a harmonica
 
     @pending
-    Scenario: The file says how to play it back
-      Not built yet. Tested on notes.
+    Scenario: The file opens and plays on a harmonica sound
+      Not built yet. Tested on a note list.
 
-      Given these notes:
+      Given this note list:
         | pitch | start | length |
         | C5    | 0.0   | 0.5    |
         | E5    | 0.5   | 0.5    |
         | G5    | 1.0   | 0.5    |
-      When they are written as MIDI
-      Then it is a Standard MIDI File with one track
-      And it has 500 ticks a quarter note at 120 beats a minute, so a tick is a millisecond
-      And it's played on General MIDI's harmonica, program 22 counting from 0
-      And its bend range is set to 2 half steps before the first note
-      And its track ends with an end of track event
+      When it is written as MIDI
+      Then it is a Standard MIDI File with one track, holding the notes C5, E5 and G5
+      And it asks for General MIDI's harmonica sound
+      And its track is closed after the last note, as the standard requires
 
     @pending
-    Scenario: No notes is still a file that plays
-      Not built yet. Tested on notes: a clip where nothing was found.
+    Scenario: A tick is a millisecond
+      Not built yet. Tested on a note list. The file is set to 500 ticks a beat at 120
+      beats a minute: a beat is half a second, so a tick is a millisecond. A program
+      that shows a beat grid will show 120 beats a minute, which isn't the song's tempo.
 
-      Given no notes
-      When they are written as MIDI
-      Then it is a Standard MIDI File with one track, and no notes
+      Given this note list:
+        | pitch | start | length |
+        | C5    | 0.0   | 0.5    |
+        | E5    | 1.0   | 0.5    |
+      When it is written as MIDI
+      Then it has 500 ticks a beat at 120 beats a minute
+      And E5 starts at tick 1000
+
+    @pending
+    Scenario: Every program bends a note by the same amount
+      Not built yet. Tested on a note list. Before its first note, the file sets the
+      furthest a bend goes to 2 half steps either way, so no program guesses.
+
+      Given this note list:
+        | pitch | start | length |
+        | C5    | 0.0   | 0.5    |
+      When it is written as MIDI
+      Then the furthest bend is set to 2 half steps before C5 starts
+
+    @pending
+    Scenario: No notes is still a file that opens
+      Not built yet. Tested on a note list with nothing in it, as for a clip where no
+      note was found.
+
+      Given an empty note list
+      When it is written as MIDI
+      Then it is a Standard MIDI File with one track and no notes
 
     @pending
     Scenario: The same notes always give the same file
-      Not built yet. Tested on notes, written twice.
+      Not built yet. Tested on a note list, written twice.
 
-      Given these notes:
+      Given this note list:
         | pitch | start | length |
         | C5    | 0.0   | 0.4    |
         | D5    | 0.4   | 0.4    |
         | E5    | 0.8   | 0.4    |
-        | F5    | 1.2   | 0.4    |
-        | G5    | 1.6   | 0.4    |
-      When they are written as MIDI twice
+      When it is written as MIDI twice
       Then the two files are byte for byte the same
 
-  Rule: Each note is in the MIDI exactly as it was found
+  Rule: Each note starts and ends on the millisecond it was found
 
     @pending
-    Scenario: Notes start and end on the millisecond they were found
-      Not built yet. Tested on notes. Nothing is moved to fit a beat.
+    Scenario: Notes start and end on the nearest millisecond
+      Not built yet. Tested on a note list.
 
-      Given notes starting at 0.123 s, 0.4567 s and 1.001 s
-      When they are written as MIDI
-      Then they start at ticks 123, 457 and 1001, and end where they were found to end
+      Given this note list:
+        | pitch | start  | length |
+        | C5    | 0.123  | 0.2    |
+        | E5    | 0.4567 | 0.3    |
+        | G5    | 1.001  | 0.5    |
+      When it is written as MIDI
+      Then the notes start at ticks 123, 457 and 1001
+      And they end at ticks 323, 757 and 1501
 
     @pending
     Scenario: Timing doesn't drift over a whole song
-      Not built yet. Tested on notes: one a second for 5 minutes.
+      Not built yet. Tested on a note list. A third of a second isn't a whole number of
+      milliseconds, so each start is rounded on its own and the rounding never adds up.
 
-      Given a note every second for 5 minutes
-      When they are written as MIDI
-      Then the last note starts at tick 299000, within 1 tick
+      Given a note list of C5 every third of a second for 5 minutes, each 0.2 s long
+      When it is written as MIDI
+      Then each note starts at its start rounded to the millisecond
+      And the 900th note starts at tick 299667
 
     @pending
     Scenario: Every note that starts also ends
-      Not built yet. Tested on notes. A note left on plays forever in a synth.
+      Not built yet. Tested on a note list. A note left on plays forever.
 
-      Given these notes:
+      Given this note list:
         | pitch | start | length |
         | C5    | 0.0   | 0.3    |
         | E5    | 0.3   | 0.3    |
         | G5    | 0.6   | 0.3    |
-        | E5    | 0.9   | 0.3    |
-        | C5    | 1.2   | 0.3    |
-      When they are written as MIDI
+      When it is written as MIDI
       Then each note on has a note off for the same pitch after it
-      And no pitch is turned on twice without a note off between
+      And nothing is playing after tick 900
 
     @pending
     Scenario: A note repeated with no gap is still separate notes
-      Not built yet. Tested on notes, as issue #4 finds them for a note articulated
-      again: each starts the moment the last ends. Each note's note off comes before
-      the next note on at the same tick, so a synth doesn't merge them or leave one on.
+      Not built yet. Tested on a note list, as issue #4 finds a hole articulated again:
+      each note starts the moment the one before ends.
 
-      Given these notes:
+      Given this note list:
         | pitch | start | length |
         | C5    | 0.0   | 0.3    |
         | C5    | 0.3   | 0.3    |
         | C5    | 0.6   | 0.3    |
-      When they are written as MIDI
-      Then it holds 3 notes of C5, and each ends before the next starts
-
-    @pending
-    Scenario: A note's pitch bends follow its pitch
-      Not built yet. Tested on notes. A bend is written each time the pitch moves 2 cents
-      or more, and the wheel is centered again after the last note.
-
-      Given a note held at -10 cents, bent to -60 cents, then back to -10 cents
       When it is written as MIDI
-      Then its pitch read back from the bends is always within 2 cents of its pitch
-      And the bend is back at the center after the note
+      Then it holds 3 notes of C5, starting at ticks 0, 300 and 600
+      And at ticks 300 and 600, the note off of the note before comes before the note on
 
     @pending
-    Scenario: Each note starts at its own pitch
-      Not built yet. Tested on notes. A bend left over from one note mustn't carry into
-      the next.
+    Scenario: Tick 0 is the start of the clip
+      Not built yet. Tested on VCSL. Only the part of the recording that's transcribed
+      is in the MIDI.
 
-      Given a note bent to -50 cents, then a note at 0 cents
+      Given 1 second of silence, then hole 4 blow on a C harp for 0.5 seconds
+      When I run the transcriber on it with --harp C --from 0.5 --midi lick.mid
+      Then the note in lick.mid starts within 50 ticks of tick 500
+
+  Rule: Each note bends and sounds as it was found
+
+    @pending
+    Scenario: A note's bends follow its pitch
+      Not built yet. Tested on a note list.
+
+      Given a C5 from 0.0 to 1.0 seconds, traced at these cents:
+        | time | cents |
+        | 0.0  | -10   |
+        | 0.4  | -10   |
+        | 0.6  | -60   |
+        | 0.8  | -10   |
+        | 1.0  | -10   |
+      When it is written as MIDI
+      Then its pitch, read back from its bends, is within 2 cents of each traced time
+      And there is no bend once it ends
+
+    @pending
+    Scenario: A bend doesn't carry into the next note
+      Not built yet. Tested on a note list.
+
+      Given a C5 from 0.0 to 0.5 seconds traced at -50 cents
+      And a D5 from 0.5 to 1.0 seconds traced at 0 cents
       When they are written as MIDI
-      Then the second note starts with the bend at the center
+      Then D5 starts with no bend
 
     @pending
-    Scenario: Louder notes are struck harder
-      Not built yet. Tested on notes. -50 dB is soft and -6 dB is loud.
+    Scenario: A bend further than 2 half steps stops at 2 half steps
+      Not built yet. Tested on a note list. The file can't bend further than its set
+      range, so the furthest bend is held until the pitch comes back within it.
 
-      Given a note at -40 dB and a note at -10 dB
-      When they are written as MIDI
-      Then the louder note's velocity is higher, and both are between 1 and 127
-
-  Rule: The MIDI holds what was played
+      Given a C5 from 0.0 to 1.0 seconds, traced from 0 cents down to -300 cents
+      When it is written as MIDI
+      Then its bend never goes past 2 half steps down
+      And it is within 2 cents of its traced pitch wherever that is within 2 half steps
 
     @pending
-    Scenario Outline: <group>: the MIDI holds every note transcribed, and <found>% of the notes played
-      Not built yet. Tested on VCSL: <clips>. Each clip is transcribed, written as MIDI
-      and read back. The MIDI must hold exactly the notes transcribed: same
-      pitch, start and end to the millisecond. Against what was played, a note counts
-      as found when it has the pitch played and starts within 50 ms.
+    Scenario Outline: A note at <loudness> dB has a velocity of <velocity>
+      Not built yet. Tested on a note list. Loudness is spread evenly in dB from -50 dB,
+      the softest a harp is played, to -6 dB, the loudest before a recording distorts.
+      Anything softer is 1, and anything louder is 127.
+
+      Given a C5 from 0.0 to 0.5 seconds at <loudness> dB
+      When it is written as MIDI
+      Then its velocity is <velocity>
+
+      Examples:
+        | loudness | velocity |
+        | -60      | 1        |
+        | -50      | 1        |
+        | -28      | 64       |
+        | -6       | 127      |
+        | 0        | 127      |
+
+  Rule: The MIDI holds the notes the transcriber found
+
+    @pending
+    Scenario Outline: <group>: the MIDI holds exactly the notes transcribed
+      Not built yet. Tested on VCSL: <clips>. Each clip is transcribed and written as
+      MIDI, and the MIDI is read back.
 
       Given every clip of <group>
       When each is transcribed and written as MIDI
-      Then the MIDI holds exactly the notes transcribed
-      And at least <found>% of the notes played are in the MIDI
+      Then the MIDI holds the same notes as the transcription, with the same pitches
+      And each starts and ends on the transcription's millisecond
+      And each is within 2 cents of its traced pitch, read back from its bends
+      And each has the velocity its loudness gives
+
+      Examples:
+        | group          | clips                                                    |
+        | phrases        | the phrases in pitch.feature's levels 5 to 9             |
+        | repeated notes | the repeated notes in notes.feature, articulated 3 times |
+        | slurs          | the slurs in notes.feature                               |
+
+    @pending
+    Scenario Outline: <group>: <found>% of the notes played are in the MIDI, with at most <extra>% extra
+      Not built yet. Tested on VCSL: <clips>. The same thresholds as the transcriber's
+      own. A note counts as found when it's on the right hole and starts within 50 ms
+      of when it was played.
+
+      Given every clip of <group>
+      When each is transcribed and written as MIDI
+      Then at least <found>% of the notes played are in the MIDI
       And at most <extra>% of the notes in the MIDI weren't played
 
       Examples:
-        | group          | found | extra | clips                                                     |
-        | phrases        | 95    | 5     | the phrases in pitch.feature's levels 5 to 9              |
+        | group          | found | extra | clips                                                    |
+        | phrases        | 95    | 5     | the phrases in pitch.feature's levels 5 to 9             |
         | repeated notes | 95    | 5     | the repeated notes in notes.feature, articulated 3 times |
-        | slurs          | 95    | 5     | the slurs in notes.feature                                |
+        | slurs          | 95    | 5     | the slurs in notes.feature                               |
 
-  Rule: The MIDI can be saved on its own
+  Rule: --midi saves the MIDI on its own
 
     @pending
     Scenario: --midi writes the MIDI to a file
       Not built yet. Tested on VCSL.
 
-      Given a recording of blow holes 4, 5 and 6 on a C harp
-      When the transcriber is run on it with --harp C --midi lick.mid
-      Then lick.mid is a Standard MIDI File holding the notes C5, E5 and G5
+      Given holes 4 5 6 blow on a C harp, each 0.3 seconds
+      When I run the transcriber on it with --harp C --midi lick.mid
+      Then lick.mid is a Standard MIDI File holding C5, E5 and G5
+      And each starts within 50 ms of when it was played
