@@ -5,7 +5,8 @@ Feature: Write the notes as reliable MIDI
   millisecond with no snapping to a beat, pitch bends and loudness.
 
   Each scenario names what it's tested on. "Notes" means a list of notes written out in
-  the scenario, so the MIDI is checked on its own. "VCSL" means phrases built from the
+  the scenario, each with its pitch and its start and length in seconds, so the MIDI is
+  checked on its own, with no harp or recording involved. "VCSL" means phrases built from the
   VCSL blow notes, so the whole path from sound to MIDI is checked. Each scenario
   is @pending until the work it describes is done.
 
@@ -15,9 +16,13 @@ Feature: Write the notes as reliable MIDI
     Scenario: The file says how to play it back
       Not built yet. Tested on notes.
 
-      Given the notes 4 5 6 on a C harp
+      Given these notes:
+        | pitch | start | length |
+        | C5    | 0.0   | 0.5    |
+        | E5    | 0.5   | 0.5    |
+        | G5    | 1.0   | 0.5    |
       When they are written as MIDI
-      Then mido reads it as a Standard MIDI File with one track
+      Then it is a Standard MIDI File with one track
       And it has 500 ticks a quarter note at 120 beats a minute, so a tick is a millisecond
       And it's played on General MIDI's harmonica, program 22 counting from 0
       And its bend range is set to 2 half steps before the first note
@@ -29,13 +34,19 @@ Feature: Write the notes as reliable MIDI
 
       Given no notes
       When they are written as MIDI
-      Then mido reads it as a Standard MIDI File with one track, and no notes
+      Then it is a Standard MIDI File with one track, and no notes
 
     @pending
     Scenario: The same notes always give the same file
       Not built yet. Tested on notes, written twice.
 
-      Given the notes 4 -4 5 -5 6 on a C harp
+      Given these notes:
+        | pitch | start | length |
+        | C5    | 0.0   | 0.4    |
+        | D5    | 0.4   | 0.4    |
+        | E5    | 0.8   | 0.4    |
+        | F5    | 1.2   | 0.4    |
+        | G5    | 1.6   | 0.4    |
       When they are written as MIDI twice
       Then the two files are byte for byte the same
 
@@ -61,18 +72,28 @@ Feature: Write the notes as reliable MIDI
     Scenario: Every note that starts also ends
       Not built yet. Tested on notes. A note left on plays forever in a synth.
 
-      Given the notes 4 5 6 5 4 on a C harp
+      Given these notes:
+        | pitch | start | length |
+        | C5    | 0.0   | 0.3    |
+        | E5    | 0.3   | 0.3    |
+        | G5    | 0.6   | 0.3    |
+        | E5    | 0.9   | 0.3    |
+        | C5    | 1.2   | 0.3    |
       When they are written as MIDI
       Then each note on has a note off for the same pitch after it
       And no pitch is turned on twice without a note off between
 
     @pending
     Scenario: A note repeated with no gap is still separate notes
-      Not built yet. Tested on notes, as issue #4 finds them for a hole articulated
+      Not built yet. Tested on notes, as issue #4 finds them for a note articulated
       again: each starts the moment the last ends. Each note's note off comes before
       the next note on at the same tick, so a synth doesn't merge them or leave one on.
 
-      Given hole 4 three times on a C harp, each starting as the last ends
+      Given these notes:
+        | pitch | start | length |
+        | C5    | 0.0   | 0.3    |
+        | C5    | 0.3   | 0.3    |
+        | C5    | 0.6   | 0.3    |
       When they are written as MIDI
       Then it holds 3 notes of C5, and each ends before the next starts
 
@@ -108,7 +129,7 @@ Feature: Write the notes as reliable MIDI
     @pending
     Scenario Outline: <group>: the MIDI holds every note transcribed, and <found>% of the notes played
       Not built yet. Tested on VCSL: <clips>. Each clip is transcribed, written as MIDI
-      and read back with mido. The MIDI must hold exactly the notes transcribed: same
+      and read back. The MIDI must hold exactly the notes transcribed: same
       pitch, start and end to the millisecond. Against what was played, a note counts
       as found when it has the pitch played and starts within 50 ms.
 
@@ -130,6 +151,6 @@ Feature: Write the notes as reliable MIDI
     Scenario: --midi writes the MIDI to a file
       Not built yet. Tested on VCSL.
 
-      Given a recording of holes 4 5 6 blow on a C harp
+      Given a recording of blow holes 4, 5 and 6 on a C harp
       When the transcriber is run on it with --harp C --midi lick.mid
-      Then lick.mid is a MIDI file that mido reads, holding the notes C5 E5 G5
+      Then lick.mid is a Standard MIDI File holding the notes C5, E5 and G5
