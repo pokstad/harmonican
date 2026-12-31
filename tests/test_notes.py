@@ -1,4 +1,4 @@
-"""The steps for features/notes.feature: issue #5's requirements."""
+"""The steps for features/notes.feature: issue #4's requirements."""
 
 from pathlib import Path
 

@@ -1,7 +1,7 @@
 """The recorded notes the requirements are tested on, and phrases built from them.
 
 The notes are in fixtures/audio/vcsl (blow notes from VCSL) and, once recorded,
-fixtures/audio/recorded (draw notes and bends, issue #18).
+fixtures/audio/recorded (draw notes and bends, issue #13).
 """
 
 from functools import cache
@@ -23,7 +23,7 @@ def blow(harp: str, hole: str, style: str) -> Audio:
 
 
 def recorded(harp: str, tab: str) -> Audio:
-    """A note recorded for issue #18, such as recorded("C", "-4'"), from
+    """A note recorded for issue #13, such as recorded("C", "-4'"), from
     fixtures/audio/recorded/c-draw-4-bend-1.flac."""
     breath = "draw" if tab.startswith("-") else "blow"
     hole = tab.strip("-'")

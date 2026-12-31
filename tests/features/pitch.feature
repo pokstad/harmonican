@@ -1,6 +1,6 @@
-@issue-4
+@issue-3
 Feature: Find the notes in a clip and name their holes
-  Issue #4. The transcriber tracks the pitch of a clip, finds the notes played, and names
+  Issue #3. The transcriber tracks the pitch of a clip, finds the notes played, and names
   the hole each was played on, as the site's tab does.
 
   The recordings are real harmonicas. Phrases are built by joining recorded notes, so
@@ -37,7 +37,7 @@ Feature: Find the notes in a clip and name their holes
 
     @pending
     Scenario Outline: Draw notes and bends on a C harp
-      Waiting on the recordings in issue #18.
+      Waiting on the recordings in issue #13.
 
       Given a recording of <tab> on a C harp
       When it is transcribed

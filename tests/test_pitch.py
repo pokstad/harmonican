@@ -1,4 +1,4 @@
-"""The steps for features/pitch.feature: issue #4's requirements."""
+"""The steps for features/pitch.feature: issue #3's requirements."""
 
 import json
 import os
