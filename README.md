@@ -1,6 +1,6 @@
 # Harmonican
 
-A Python command-line tool, the transcriber, that turns a harmonica recording into a transcription: its audio, MIDI and harmonica tab in one HTML file. It's for making high quality riff and song pages for the [Spit Fid site](https://pokstad.github.io/spitfid/). The plan and progress are in [issue #1](https://github.com/pokstad/harmonican/issues/1), and each piece of work has its own issue under it.
+A Python command-line tool, the transcriber, that turns a harmonica recording into a transcription: its audio, MIDI and harmonica tab in one HTML file. It's for making high quality transcriptions of riffs and full songs. The plan and progress are in [issue #1](https://github.com/pokstad/harmonican/issues/1), and each piece of work has its own issue under it.
 
 So far it reads a recording, trims it to the clip to analyze (#2), and finds the notes and their holes (#3). It splits a note articulated again with no gap, and keeps a note with vibrato or a slur whole (#4). Bends, noisy and echoing rooms, and writing the transcription come next.
 
